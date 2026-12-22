@@ -3,7 +3,7 @@ agent any
 environment {
 REGISTRY = "localhost:5000"
 IMAGE_NAME = "student-demo-app"
-  PYTHON - "C://Users//samrudhi BS//AppData//Local//Programs//Python//Python314//python.exe"
+  PYTHON = "C://Users//samrudhi BS//AppData//Local//Programs//Python//Python314//python.exe"
 }
 stages {
 stage('1. Checkout Code') {
@@ -19,9 +19,7 @@ bat ' "C://Users//samrudhi BS//AppData//Local//Programs//Python//Python314//pyth
 }
 stage('3. Build & Tag Docker Image') {
 steps {
-echo "Building image tagged with Build #${env.BUILD_NUMBER} and
-
-latest..."
+echo "Building image tagged with Build #${env.BUILD_NUMBER} and latest..."
 
 bat "docker build -t ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER} -t ${REGISTRY}/${IMAGE_NAME}:latest ."
 
